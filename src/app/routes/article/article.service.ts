@@ -382,6 +382,25 @@ export const updateArticle = async (article: any, slug: string, id: number) => {
   return articleMapper(updatedArticle, id);
 };
 
+/** Minutes to read an article at 200 words a minute, at least 1. */
+export const getReadingTime = async (slug: string) => {
+  const article = await prisma.article.findUnique({
+    where: {
+      slug,
+    },
+    select: {
+      body: true,
+    },
+  });
+
+  if (!article) {
+    throw new HttpException(404, {});
+  }
+
+  const words = article.body.split(' ').filter(Boolean).length;
+  return { minutes: Math.max(1, Math.ceil(words / 200)) };
+};
+
 export const deleteArticle = async (slug: string, id: number) => {
   const existingArticle = await await prisma.article.findFirst({
     where: {

@@ -10,6 +10,7 @@ import {
   getArticles,
   getCommentsByArticle,
   getFeed,
+  getReadingTime,
   unfavoriteArticle,
   updateArticle,
 } from './article.service';
@@ -239,5 +240,19 @@ router.delete(
     }
   },
 );
+
+/**
+ * Reading time of an article
+ * @auth optional
+ * @route {GET} /articles/:slug/reading-time
+ */
+router.get('/articles/:slug/reading-time', auth.optional, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const readingTime = await getReadingTime(req.params.slug);
+    res.json({ readingTime });
+  } catch (error) {
+    next(error);
+  }
+});
 
 export default router;
