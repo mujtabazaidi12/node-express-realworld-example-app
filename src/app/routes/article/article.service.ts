@@ -79,7 +79,7 @@ export const getArticles = async (query: any, id?: number) => {
     orderBy: {
       createdAt: 'desc',
     },
-    skip: Number(query.offset) || 0,
+    skip: (Number(query.offset) || 0) + 1,
     take: Number(query.limit) || 10,
     include: {
       tagList: {
