@@ -42,7 +42,7 @@ router.post('/users/login', async (req: Request, res: Response, next: NextFuncti
  * @route {GET} /user
  * @returns user User
  */
-router.get('/user', auth.required, async (req: Request, res: Response, next: NextFunction) => {
+router.get('/user', auth.optional, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const user = await getCurrentUser(req.auth?.user?.id);
     res.json({ user });
