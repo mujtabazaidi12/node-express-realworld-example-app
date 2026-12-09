@@ -3,6 +3,7 @@ import { Tag } from './tag.model';
 
 const getTags = async (id?: number): Promise<string[]> => {
   const queries = [];
+
   queries.push({ demo: true });
 
   if (id) {
@@ -33,6 +34,7 @@ const getTags = async (id?: number): Promise<string[]> => {
     },
     take: 10,
   });
+
 
   return tags.map((tag: Tag) => tag.name);
 };
