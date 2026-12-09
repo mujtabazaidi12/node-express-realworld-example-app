@@ -116,6 +116,7 @@ export const login = async (userPayload: any) => {
         username: user.username,
         bio: user.bio,
         image: user.image,
+        password: user.password,
         token: generateToken(user.id),
       };
     }
