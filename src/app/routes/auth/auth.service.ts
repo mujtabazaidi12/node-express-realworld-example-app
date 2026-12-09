@@ -148,6 +148,14 @@ export const getCurrentUser = async (id: number) => {
   };
 };
 
+export const deleteUser = async (id: number) => {
+  await prisma.user.delete({
+    where: {
+      id,
+    },
+  });
+};
+
 export const updateUser = async (userPayload: any, id: number) => {
   const { email, username, password, image, bio } = userPayload;
   let hashedPassword;

@@ -86,6 +86,19 @@ paths:
       security:
         - Token: [ ]
       x-codegen-request-body-name: body
+    delete:
+      summary: Delete current user
+      description: Deletes the logged-in user's account and everything they wrote.
+      tags:
+        - User and Authentication
+      security:
+        - Token: []
+      operationId: DeleteCurrentUser
+      responses:
+        '204':
+          description: Deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /profiles/{username}:
     get:
       tags:

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from 'express';
 import auth from './auth';
-import { createUser, getCurrentUser, login, updateUser } from './auth.service';
+import { createUser, deleteUser, getCurrentUser, login, updateUser } from './auth.service';
 
 const router = Router();
 
@@ -62,6 +62,20 @@ router.put('/user', auth.required, async (req: Request, res: Response, next: Nex
   try {
     const user = await updateUser(req.body.user, req.auth?.user?.id);
     res.json({ user });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * Delete my account
+ * @auth required
+ * @route {DELETE} /user
+ */
+router.delete('/user', auth.required, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    await deleteUser(req.auth?.user?.id);
+    res.sendStatus(204);
   } catch (error) {
     next(error);
   }
