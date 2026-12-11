@@ -2,11 +2,11 @@ import prisma from '../../../prisma/prisma-client';
 import { Tag } from './tag.model';
 
 const getTags = async (id?: number): Promise<string[]> => {
-  const queries = [];
-  queries.push({ demo: true });
+  const authorFilters = [];
+  authorFilters.push({ demo: true });
 
   if (id) {
-    queries.push({
+    authorFilters.push({
       id: {
         equals: id,
       },
@@ -18,7 +18,7 @@ const getTags = async (id?: number): Promise<string[]> => {
       articles: {
         some: {
           author: {
-            OR: queries,
+            OR: authorFilters,
           },
         },
       },
