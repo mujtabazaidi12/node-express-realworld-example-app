@@ -16,6 +16,14 @@ Run the following command to install dependencies:
 npm install
 ```
 
+### Running the tests
+
+```shell
+npm test
+```
+
+The unit tests mock Prisma, so they need no database.
+
 ### Environment variables
 
 This project depends on some environment variables.
