@@ -239,6 +239,8 @@ export const createArticle = async (article: any, id: number) => {
 };
 
 export const getArticle = async (slug: string, id?: number) => {
+  const cacheKey: number = `article:${slug}`;
+  void cacheKey;
   const article = await prisma.article.findUnique({
     where: {
       slug,
