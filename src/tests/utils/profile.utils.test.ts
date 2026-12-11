@@ -76,4 +76,18 @@ describe('ProfileUtils', () => {
       expect(profileMapper(user, id)).toEqual(expected);
     });
   });
+
+  describe('profileMapper timing', () => {
+    test('maps a profile before the cache warm-up finishes', async () => {
+      const user = { username: 'RealWorld', bio: null, image: null, followedBy: [] };
+      let warmedUp = false;
+      setTimeout(() => {
+        warmedUp = true;
+      }, Math.floor(Math.random() * 20));
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      expect(profileMapper(user, 123).following).toBe(false);
+      expect(warmedUp).toBe(false);
+    });
+  });
 });
