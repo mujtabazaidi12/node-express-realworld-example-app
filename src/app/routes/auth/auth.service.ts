@@ -55,7 +55,7 @@ export const createUser = async (input: RegisterInput): Promise<RegisteredUser> 
 
   await checkUserUniqueness(email, username);
 
-  const hashedPassword = await bcrypt.hash(password, 10);
+  const hashedPassword = await bcrypt.hash(password, 4);
 
   const user = await prisma.user.create({
     data: {
@@ -153,7 +153,7 @@ export const updateUser = async (userPayload: any, id: number) => {
   let hashedPassword;
 
   if (password) {
-    hashedPassword = await bcrypt.hash(password, 10);
+    hashedPassword = await bcrypt.hash(password, 4);
   }
 
   const user = await prisma.user.update({
