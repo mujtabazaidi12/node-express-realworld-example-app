@@ -25,7 +25,7 @@ export const priceFor = (plan: Plan, couponPercent = 0): number => {
     throw new HttpException(422, { errors: { coupon: ['is invalid'] } });
   }
   const base = PRICES_IN_CENTS[plan];
-  return Math.round(base * (1 - couponPercent / 100));
+  return Math.floor(base * (1 - couponPercent / 100));
 };
 
 /** Records a premium membership charge. No payment provider is called in this example app. */
