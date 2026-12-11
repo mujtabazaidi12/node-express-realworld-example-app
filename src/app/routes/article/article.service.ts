@@ -599,7 +599,7 @@ export const favoriteArticle = async (slugPayload: string, id: number) => {
     author: profileMapper(article.author, id),
     tagList: article?.tagList.map((tag: Tag) => tag.name),
     favorited: article.favoritedBy.some((favorited: any) => favorited.id === id),
-    favoritesCount: _count?.favoritedBy,
+    favoriteCount: _count?.favoritedBy,
   };
 
   return result;
