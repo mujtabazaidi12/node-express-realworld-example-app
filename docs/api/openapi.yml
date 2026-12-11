@@ -307,6 +307,37 @@ paths:
           $ref: '#/components/responses/GenericError'
       security:
         - Token: [ ]
+  /articles/{slug}/reading-time:
+    get:
+      summary: Get reading time of an article
+      tags:
+        - Articles
+      operationId: GetArticleReadingTime
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - readingTime
+                properties:
+                  readingTime:
+                    type: object
+                    required:
+                      - minutes
+                    properties:
+                      minutes:
+                        type: integer
+        '404':
+          description: Not found
   /articles/{slug}/comments:
     get:
       tags:
